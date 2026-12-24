@@ -1,0 +1,33 @@
+# Secrets & local env
+.env
+.env.*
+!.env.example
+
+# Copyrighted raw PDFs & locally built full indexes (NEVER commit to public GitHub)
+data/raw_books/
+data/index/
+*.pdf
+*.db
+*.sqlite
+*.sqlite3
+*.npy
+*.npz
+*.pkl
+
+# Python & tooling
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+
+# OS & Editor
+.DS_Store
+.vscode/
+.idea/
+*.log

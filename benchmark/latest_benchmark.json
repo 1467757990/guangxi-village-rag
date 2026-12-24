@@ -1,0 +1,52 @@
+{
+  "server_health": {
+    "cache_backend": "redis",
+    "embedding_model": "qwen3-embedding:8b",
+    "vector_store_backend": "numpy_blas",
+    "chunks_count": 3557
+  },
+  "no_cache_cold": {
+    "mode": "no_cache_cold",
+    "total_requests": 100,
+    "concurrency": 16,
+    "errors": 0,
+    "elapsed_s": 8.465,
+    "qps": 11.8,
+    "p50_ms": 1672.83,
+    "p95_ms": 2778.12,
+    "p99_ms": 2887.92,
+    "cache_hit_rate_pct": 0.0,
+    "exact_hits": 0,
+    "semantic_hits": 0
+  },
+  "redis_exact_cache": {
+    "mode": "redis_exact_cache",
+    "total_requests": 300,
+    "concurrency": 30,
+    "errors": 0,
+    "elapsed_s": 0.628,
+    "qps": 478.0,
+    "p50_ms": 43.31,
+    "p95_ms": 207.23,
+    "p99_ms": 219.33,
+    "cache_hit_rate_pct": 100.0,
+    "exact_hits": 300,
+    "semantic_hits": 0
+  },
+  "redis_semantic_cache_paraphrase": {
+    "mode": "redis_semantic_cache_paraphrase",
+    "total_requests": 10,
+    "concurrency": 5,
+    "errors": 0,
+    "elapsed_s": 1.194,
+    "qps": 8.4,
+    "p50_ms": 556.35,
+    "p95_ms": 724.57,
+    "p99_ms": 728.36,
+    "cache_hit_rate_pct": 90.0,
+    "exact_hits": 0,
+    "semantic_hits": 9
+  },
+  "qps_speedup_x": 40.51,
+  "p99_latency_reduction_pct": 92.4
+}

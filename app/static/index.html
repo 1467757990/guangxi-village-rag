@@ -1,0 +1,1705 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>桂村智库 · 广西传统村落研学助手</title>
+  <style>
+    :root {
+      --bg: #FAF8F3;
+      --surface: #FFFFFF;
+      --surface-warm: #F4EFE6;
+      --surface-hover: #EFE9DD;
+      --border: #E6DFD3;
+      --border-strong: #D4C9B8;
+      --ink: #1F2622;
+      --ink-secondary: #525E57;
+      --ink-muted: #7F8A83;
+      --accent: #1D6A5B;
+      --accent-hover: #155347;
+      --accent-soft: #E7F3F0;
+      --accent-border: #B8DCD3;
+      --timber: #B2672A;
+      --timber-soft: #FBF1E6;
+      --timber-border: #EED4B7;
+      --shadow-sm: 0 1px 3px rgba(31, 38, 34, 0.05);
+      --shadow-md: 0 8px 24px rgba(31, 38, 34, 0.07);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --font-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== Header ===== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 248, 243, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .brand-seal {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1D6A5B, #144B40);
+      color: #FAF8F3;
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 2px 8px rgba(29, 106, 91, 0.22);
+      letter-spacing: 0;
+    }
+
+    .brand-text h1 {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+      letter-spacing: 0.03em;
+    }
+
+    .brand-text p {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 1px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      background: var(--surface-warm);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      gap: 2px;
+    }
+
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 7px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-tab:hover { color: var(--ink); }
+
+    .nav-tab.active {
+      background: var(--surface);
+      color: var(--accent);
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-ghost {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 13px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+      font-weight: 500;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+      background: var(--surface-warm);
+    }
+
+    .btn-ghost.active-dev {
+      background: #1F2622;
+      color: #FAF8F3;
+      border-color: #1F2622;
+    }
+
+    /* ===== Engineering Telemetry Bar (Progressive Disclosure - Hidden by Default) ===== */
+    .dev-banner {
+      display: none;
+      background: #1C2320;
+      color: #DCE5E0;
+      border-bottom: 1px solid #2E3934;
+      font-size: 12px;
+    }
+
+    body.dev-mode .dev-banner { display: block; }
+
+    .dev-banner-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 8px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .dev-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+    }
+
+    .dev-pill {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 3px 9px;
+      border-radius: 6px;
+      color: #E2ECE7;
+    }
+
+    .dev-pill strong { color: #6EE7C7; font-weight: 600; }
+
+    .dev-links {
+      display: flex;
+      gap: 12px;
+    }
+
+    .dev-links a {
+      color: #8FE0C9;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .dev-links a:hover { text-decoration: underline; }
+
+    /* ===== Main Container ===== */
+    main {
+      flex: 1;
+      max-width: 1360px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 24px 28px;
+    }
+
+    .view-panel { display: none; }
+    .view-panel.active { display: block; }
+
+    /* ===== Chat Workspace Layout ===== */
+    .chat-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 370px;
+      gap: 22px;
+      align-items: start;
+      min-height: calc(100vh - 126px);
+    }
+
+    .chat-column {
+      display: flex;
+      flex-direction: column;
+      min-height: calc(100vh - 126px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .messages-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 28px 32px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      max-height: calc(100vh - 256px);
+      scroll-behavior: smooth;
+    }
+
+    /* ===== Welcome Hero ===== */
+    .welcome-hero {
+      max-width: 660px;
+      margin: auto;
+      padding: 24px 0 12px;
+      text-align: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 13px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .welcome-hero h2 {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+
+    .welcome-hero > p {
+      color: var(--ink-secondary);
+      font-size: 15px;
+      margin-bottom: 26px;
+    }
+
+    .starter-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      text-align: left;
+    }
+
+    .starter-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .starter-card:hover {
+      background: var(--surface);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .starter-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .starter-q {
+      font-size: 14px;
+      color: var(--ink);
+      font-weight: 500;
+      line-height: 1.45;
+    }
+
+    /* ===== Chat Bubbles ===== */
+    .msg-row {
+      display: flex;
+      gap: 12px;
+      animation: fadeUp 0.22s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .msg-row.user {
+      justify-content: flex-end;
+    }
+
+    .msg-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      margin-top: 2px;
+    }
+
+    .msg-body {
+      max-width: 86%;
+      min-width: 0;
+    }
+
+    .msg-row.user .msg-body {
+      max-width: 74%;
+    }
+
+    .user-bubble {
+      background: var(--accent);
+      color: #FFFFFF;
+      padding: 11px 17px;
+      border-radius: 16px 16px 4px 16px;
+      font-size: 15px;
+      line-height: 1.6;
+      box-shadow: 0 2px 8px rgba(29, 106, 91, 0.16);
+      word-break: break-word;
+    }
+
+    .assistant-card {
+      background: #FCFBF8;
+      border: 1px solid var(--border);
+      border-radius: 4px 16px 16px 16px;
+      padding: 18px 22px;
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    .rewrite-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--timber-soft);
+      color: var(--timber);
+      border: 1px solid var(--timber-border);
+      font-size: 12.5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    /* Markdown rendering inside assistant answers */
+    .md-content p { margin-bottom: 10px; }
+    .md-content p:last-child { margin-bottom: 0; }
+    .md-content h3, .md-content h4 {
+      font-family: var(--font-serif);
+      color: var(--ink);
+      margin: 14px 0 8px;
+      font-size: 16px;
+    }
+    .md-content h3:first-child { margin-top: 0; }
+    .md-content ul, .md-content ol {
+      padding-left: 20px;
+      margin: 8px 0 12px;
+    }
+    .md-content li { margin-bottom: 5px; }
+    .md-content blockquote {
+      border-left: 3px solid var(--timber-border);
+      background: var(--timber-soft);
+      padding: 8px 12px;
+      border-radius: 0 8px 8px 0;
+      color: var(--ink-secondary);
+      font-size: 13.5px;
+      margin: 10px 0;
+    }
+    .md-content strong { color: #12201B; font-weight: 650; }
+
+    .cite-sup {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      margin: 0 2px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      vertical-align: 1px;
+      transition: all 0.15s ease;
+    }
+
+    .cite-sup:hover {
+      background: var(--accent);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    .typing-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--ink-muted);
+      font-size: 14px;
+    }
+
+    .typing-dots span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.4;
+      animation: blink 1.2s infinite;
+    }
+    .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes blink {
+      0%, 80%, 100% { opacity: 0.25; transform: scale(0.9); }
+      40% { opacity: 1; transform: scale(1.15); }
+    }
+
+    /* Footer below assistant card: citations summary + follow-up chips */
+    .assistant-footer {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .source-summary-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .source-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .source-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .followup-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .followup-chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 13px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .followup-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Engineering Trace Card (ONLY visible in Dev Mode!) */
+    .dev-trace-box {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 13px;
+      background: #1C2320;
+      color: #D2DDD7;
+      border-radius: 10px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.6;
+    }
+
+    body.dev-mode .dev-trace-box { display: block; }
+
+    .dev-trace-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .trace-tag {
+      background: rgba(255,255,255,0.08);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    .trace-tag.hit { background: rgba(110, 231, 199, 0.18); color: #7DF3D2; }
+    .trace-tag.route { background: rgba(246, 193, 119, 0.18); color: #F7CA88; }
+
+    /* ===== Composer ===== */
+    .composer-wrap {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 14px 20px 16px;
+    }
+
+    .composer-box {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 8px 10px 8px 16px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .composer-box:focus-within {
+      border-color: var(--accent);
+      background: var(--surface);
+      box-shadow: 0 0 0 3px rgba(29, 106, 91, 0.10);
+    }
+
+    .composer-box textarea {
+      flex: 1;
+      border: none;
+      background: transparent;
+      resize: none;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      color: var(--ink);
+      line-height: 1.5;
+      max-height: 130px;
+      padding: 5px 0;
+      outline: none;
+    }
+
+    .composer-box textarea::placeholder { color: var(--ink-muted); }
+
+    .send-btn {
+      border: none;
+      background: var(--accent);
+      color: #FFFFFF;
+      height: 38px;
+      padding: 0 18px;
+      border-radius: 11px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+      flex-shrink: 0;
+    }
+
+    .send-btn:hover:not(:disabled) { background: var(--accent-hover); }
+    .send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .composer-hints {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      padding: 0 4px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .composer-options {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .soft-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      user-select: none;
+      color: var(--ink-secondary);
+    }
+
+    .soft-check input { accent-color: var(--accent); cursor: pointer; }
+
+    /* ===== Right Book Citation Reading Panel ===== */
+    .citation-panel {
+      position: sticky;
+      top: 82px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100vh - 110px);
+      overflow: hidden;
+    }
+
+    .citation-header {
+      padding: 16px 18px 13px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-warm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .citation-header h3 {
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .citation-count {
+      font-size: 12px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .citation-list {
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .citation-empty {
+      padding: 36px 18px;
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 13.5px;
+      line-height: 1.7;
+    }
+
+    .citation-empty .book-icon {
+      font-size: 34px;
+      margin-bottom: 10px;
+      opacity: 0.75;
+    }
+
+    .cite-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      transition: all 0.2s ease;
+    }
+
+    .cite-card.highlight {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 3px rgba(29, 106, 91, 0.14);
+    }
+
+    .cite-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
+
+    .cite-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .cite-num {
+      display: inline-grid;
+      place-items: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 11px;
+    }
+
+    .cite-page {
+      font-size: 11.5px;
+      color: var(--timber);
+      background: var(--timber-soft);
+      border: 1px solid var(--timber-border);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .cite-village-title {
+      font-family: var(--font-serif);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+
+    .cite-excerpt {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    .cite-dev-scores {
+      display: none;
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px dashed var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    body.dev-mode .cite-dev-scores { display: flex; }
+
+    /* ===== Atlas View (探索村落图鉴) ===== */
+    .atlas-header {
+      margin-bottom: 18px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .atlas-header h2 {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      color: var(--ink);
+    }
+
+    .atlas-header p {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      margin-top: 3px;
+    }
+
+    .corridor-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .corridor-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: left;
+    }
+
+    .corridor-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .corridor-card.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .corridor-name {
+      font-family: var(--font-serif);
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .corridor-meta {
+      font-size: 12px;
+      opacity: 0.78;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .atlas-filters {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .atlas-search {
+      flex: 1;
+      min-width: 220px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 14px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .atlas-search:focus {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    .ethnic-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ethnic-chip {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink-secondary);
+      font-size: 12.5px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .ethnic-chip.active, .ethnic-chip:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .village-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .village-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: all 0.18s ease;
+    }
+
+    .village-card:hover {
+      border-color: var(--accent-border);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .village-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .village-name {
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .village-sub {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    .village-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .v-tag {
+      font-size: 11.5px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--surface-warm);
+      color: var(--ink-secondary);
+    }
+
+    .v-tag.arch {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .village-summary {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .village-ask-btn {
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+
+    .village-ask-btn:hover {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 1080px) {
+      .chat-layout { grid-template-columns: 1fr; }
+      .citation-panel { position: static; max-height: 420px; }
+      .corridor-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .village-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 680px) {
+      .header-inner { padding: 10px 14px; flex-wrap: wrap; }
+      main { padding: 14px; }
+      .messages-scroll { padding: 18px 16px; }
+      .starter-grid, .village-grid { grid-template-columns: 1fr; }
+      .corridor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand" onclick="switchView('chat')">
+        <div class="brand-seal">桂</div>
+        <div class="brand-text">
+          <h1>桂村智库</h1>
+          <p>《广西传统村落》上·中·下三册研学助手</p>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="主导航">
+        <button class="nav-tab active" id="tab-chat" onclick="switchView('chat')">💬 研学对话</button>
+        <button class="nav-tab" id="tab-atlas" onclick="switchView('atlas')">🗺️ 探索村落图鉴</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn-ghost" id="btn-new-chat" onclick="resetChat()" title="开启一段新对话">＋ 新对话</button>
+        <button class="btn-ghost" id="btn-dev-toggle" onclick="toggleDevMode()" title="切换工程透视（路由、缓存、向量分数与耗时）">🔍 工程透视</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Progressive Disclosure: Hidden by default for regular readers; toggled on for engineering / interview demos -->
+  <div class="dev-banner" id="dev-banner">
+    <div class="dev-banner-inner">
+      <div class="dev-pills" id="dev-stats-pills">
+        <span class="dev-pill">加载系统指标中…</span>
+      </div>
+      <div class="dev-links">
+        <a href="/docs" target="_blank" rel="noopener">OpenAPI Docs ↗</a>
+        <a href="/metrics" target="_blank" rel="noopener">Prometheus /metrics ↗</a>
+        <a href="/health" target="_blank" rel="noopener">/health ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- ===== View 1: Conversational Research Assistant ===== -->
+    <section class="view-panel active" id="view-chat">
+      <div class="chat-layout">
+        <div class="chat-column">
+          <div class="messages-scroll" id="messages-scroll">
+            <div class="welcome-hero" id="welcome-hero">
+              <div class="hero-eyebrow">📖 1,832 页原著精读 · 246 座广西古村落可溯源</div>
+              <h2>想了解广西哪座古村落的建筑与故事？</h2>
+              <p>直接用自然语言提问，支持连续追问；每个结论都可点击引用编号，直达原书对应册次与页码。</p>
+
+              <div class="starter-grid">
+                <button class="starter-card" onclick="sendPrompt('全州县井头村有哪些代表性建筑和宗祠特色？')">
+                  <span class="starter-tag">🏛️ 寻访一座古村</span>
+                  <span class="starter-q">全州县井头村有哪些代表性建筑和宗祠特色？</span>
+                </button>
+                <button class="starter-card" onclick="sendPrompt('全州县井头村收录在《广西传统村落》哪一册第几页？')">
+                  <span class="starter-tag">📚 快速查册定位</span>
+                  <span class="starter-q">全州县井头村收录在《广西传统村落》哪一册第几页？</span>
+                </button>
+                <button class="starter-card" onclick="sendPrompt('湘桂古道一共收录了多少个传统村落？')">
+                  <span class="starter-tag">🗺️ 按文化通道盘点</span>
+                  <span class="starter-q">湘桂古道一共收录了多少个传统村落？</span>
+                </button>
+                <button class="starter-card" onclick="sendPrompt('广西侗族传统村落的鼓楼和风雨桥在空间布局上有什么特点？')">
+                  <span class="starter-tag">🪵 民族营造智慧</span>
+                  <span class="starter-q">广西侗族传统村落的鼓楼和风雨桥在空间布局上有什么特点？</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="composer-wrap">
+            <div class="composer-box">
+              <textarea
+                id="chat-input"
+                rows="1"
+                placeholder="输入问题，或接着上文继续追问（如：它的宗祠和戏台有什么特点？）"
+                onkeydown="handleInputKey(event)"
+                oninput="autoGrow(this)"
+              ></textarea>
+              <button class="send-btn" id="send-btn" onclick="submitInput()">发送</button>
+            </div>
+            <div class="composer-hints">
+              <span>Enter 发送 · Shift+Enter 换行 · 支持多轮连续追问</span>
+              <div class="composer-options">
+                <label class="soft-check" title="开启后将使用 5090 神经模型对候选书摘进行二次精排，回答更严谨但耗时略增">
+                  <input type="checkbox" id="opt-neural-rerank" />
+                  <span>深度精排</span>
+                </label>
+                <label class="soft-check" id="dev-cache-opt" style="display:none;" title="调试时可关闭缓存以测试冷启动路径">
+                  <input type="checkbox" id="opt-use-cache" checked />
+                  <span>启用缓存</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Original Book Citation Reading Room -->
+        <aside class="citation-panel" aria-label="原书出处阅览室">
+          <div class="citation-header">
+            <h3>📑 原书出处阅览室</h3>
+            <span class="citation-count" id="citation-count">0 条出处</span>
+          </div>
+          <div class="citation-list" id="citation-list">
+            <div class="citation-empty">
+              <div class="book-icon">📜</div>
+              <p>每次回答后，这里会同步展开《广西传统村落》上·中·下三册的原书对应片段与页码。</p>
+              <p style="margin-top:8px;">点击回答中的 <strong>[1]</strong> <strong>[2]</strong> 即可高亮定位原文。</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== View 2: Visual 6-Corridor Village Atlas ===== -->
+    <section class="view-panel" id="view-atlas">
+      <div class="atlas-header">
+        <div>
+          <h2>探索广西传统村落图鉴</h2>
+          <p id="atlas-subtitle">按六大文化通道、民族与建筑特色漫游三册原著收录的传统村落</p>
+        </div>
+      </div>
+
+      <div class="corridor-grid" id="corridor-grid"></div>
+
+      <div class="atlas-filters">
+        <input
+          type="text"
+          class="atlas-search"
+          id="atlas-search"
+          placeholder="搜索村落名、县区或建筑标签（如：鼓楼、宗祠、风雨桥、吊脚楼）…"
+          oninput="debouncedLoadVillages()"
+        />
+        <div class="ethnic-chips" id="ethnic-chips">
+          <button class="ethnic-chip active" data-ethnic="" onclick="selectEthnic(this, '')">全部民族</button>
+          <button class="ethnic-chip" data-ethnic="壮族" onclick="selectEthnic(this, '壮族')">壮族</button>
+          <button class="ethnic-chip" data-ethnic="侗族" onclick="selectEthnic(this, '侗族')">侗族</button>
+          <button class="ethnic-chip" data-ethnic="瑶族" onclick="selectEthnic(this, '瑶族')">瑶族</button>
+          <button class="ethnic-chip" data-ethnic="汉族" onclick="selectEthnic(this, '汉族')">汉族</button>
+          <button class="ethnic-chip" data-ethnic="苗族" onclick="selectEthnic(this, '苗族')">苗族</button>
+        </div>
+      </div>
+
+      <div class="village-grid" id="village-grid"></div>
+    </section>
+  </main>
+
+  <script>
+    const state = {
+      history: [],            // [{ role: 'user'|'assistant', content: string }]
+      turnCitations: {},      // turnId -> citations[]
+      activeTurnId: null,
+      streaming: false,
+      devMode: false,
+      selectedCorridor: '',
+      selectedEthnic: '',
+      atlasLoaded: false,
+      searchTimer: null,
+    };
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderMarkdown(rawText, turnId) {
+      if (!rawText) return '';
+      const safe = escapeHtml(rawText);
+      const lines = safe.split('\n');
+      let html = '';
+      let inUl = false;
+      let inOl = false;
+
+      const formatInline = (s) => s
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*(.+?)\*/g, '<em>$1</em>')
+        .replace(/`([^`]+)`/g, '<code>$1</code>')
+        .replace(/\[(\d+)\]/g, (_, n) =>
+          `<button type="button" class="cite-sup" onclick="focusCitation('${turnId}', ${n})" title="查看原书第 ${n} 条出处">${n}</button>`
+        );
+
+      const closeLists = () => {
+        if (inUl) { html += '</ul>'; inUl = false; }
+        if (inOl) { html += '</ol>'; inOl = false; }
+      };
+
+      for (const line of lines) {
+        const trimmed = line.trim();
+        if (!trimmed) {
+          closeLists();
+          continue;
+        }
+        if (trimmed.startsWith('### ')) {
+          closeLists();
+          html += `<h3>${formatInline(trimmed.slice(4))}</h3>`;
+        } else if (trimmed.startsWith('## ')) {
+          closeLists();
+          html += `<h3>${formatInline(trimmed.slice(3))}</h3>`;
+        } else if (trimmed.startsWith('&gt; ')) {
+          closeLists();
+          html += `<blockquote>${formatInline(trimmed.slice(5))}</blockquote>`;
+        } else if (/^[-*]\s+/.test(trimmed)) {
+          if (inOl) { html += '</ol>'; inOl = false; }
+          if (!inUl) { html += '<ul>'; inUl = true; }
+          html += `<li>${formatInline(trimmed.replace(/^[-*]\s+/, ''))}</li>`;
+        } else if (/^\d+\.\s+/.test(trimmed)) {
+          if (inUl) { html += '</ul>'; inUl = false; }
+          if (!inOl) { html += '<ol>'; inOl = true; }
+          html += `<li>${formatInline(trimmed.replace(/^\d+\.\s+/, ''))}</li>`;
+        } else {
+          closeLists();
+          html += `<p>${formatInline(trimmed)}</p>`;
+        }
+      }
+      closeLists();
+      return html;
+    }
+
+    function autoGrow(el) {
+      el.style.height = 'auto';
+      el.style.height = Math.min(el.scrollHeight, 130) + 'px';
+    }
+
+    function handleInputKey(e) {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        submitInput();
+      }
+    }
+
+    function switchView(name) {
+      document.getElementById('tab-chat').classList.toggle('active', name === 'chat');
+      document.getElementById('tab-atlas').classList.toggle('active', name === 'atlas');
+      document.getElementById('view-chat').classList.toggle('active', name === 'chat');
+      document.getElementById('view-atlas').classList.toggle('active', name === 'atlas');
+      if (name === 'atlas' && !state.atlasLoaded) {
+        state.atlasLoaded = true;
+        loadAtlasInit();
+      }
+    }
+
+    function toggleDevMode() {
+      state.devMode = !state.devMode;
+      document.body.classList.toggle('dev-mode', state.devMode);
+      const btn = document.getElementById('btn-dev-toggle');
+      btn.classList.toggle('active-dev', state.devMode);
+      btn.textContent = state.devMode ? '🔍 工程透视：开' : '🔍 工程透视';
+      document.getElementById('dev-cache-opt').style.display = state.devMode ? 'inline-flex' : 'none';
+      if (state.devMode) refreshDevStats();
+    }
+
+    async function refreshDevStats() {
+      try {
+        const res = await fetch('/api/v1/stats');
+        const data = await res.json();
+        const hitPct = (data.cache_hit_rate * 100).toFixed(1) + '%';
+        document.getElementById('dev-stats-pills').innerHTML = `
+          <span class="dev-pill">Embedding: <strong>${escapeHtml(data.embedding_model)} (${data.embedding_dim}d)</strong></span>
+          <span class="dev-pill">VectorStore: <strong>${escapeHtml(data.vector_store_backend)}</strong></span>
+          <span class="dev-pill">Cache: <strong>${escapeHtml(data.cache_backend)}</strong> · Hit ${hitPct} (exact=${data.exact_hits}, sem=${data.semantic_hits})</span>
+          <span class="dev-pill">Index: <strong>${data.villages_total} 村 / ${data.chunks_total} 段</strong></span>
+          <span class="dev-pill">OTel: <strong>${data.otel_enabled ? 'ON' : 'OFF'}</strong></span>
+        `;
+      } catch (err) {
+        console.warn('Stats load failed', err);
+      }
+    }
+
+    function resetChat() {
+      if (state.streaming) return;
+      state.history = [];
+      state.turnCitations = {};
+      state.activeTurnId = null;
+      const box = document.getElementById('messages-scroll');
+      box.innerHTML = `
+        <div class="welcome-hero" id="welcome-hero">
+          <div class="hero-eyebrow">📖 1,832 页原著精读 · 246 座广西古村落可溯源</div>
+          <h2>想了解广西哪座古村落的建筑与故事？</h2>
+          <p>直接用自然语言提问，支持连续追问；每个结论都可点击引用编号，直达原书对应册次与页码。</p>
+          <div class="starter-grid">
+            <button class="starter-card" onclick="sendPrompt('全州县井头村有哪些代表性建筑和宗祠特色？')">
+              <span class="starter-tag">🏛️ 寻访一座古村</span>
+              <span class="starter-q">全州县井头村有哪些代表性建筑和宗祠特色？</span>
+            </button>
+            <button class="starter-card" onclick="sendPrompt('全州县井头村收录在《广西传统村落》哪一册第几页？')">
+              <span class="starter-tag">📚 快速查册定位</span>
+              <span class="starter-q">全州县井头村收录在《广西传统村落》哪一册第几页？</span>
+            </button>
+            <button class="starter-card" onclick="sendPrompt('湘桂古道一共收录了多少个传统村落？')">
+              <span class="starter-tag">🗺️ 按文化通道盘点</span>
+              <span class="starter-q">湘桂古道一共收录了多少个传统村落？</span>
+            </button>
+            <button class="starter-card" onclick="sendPrompt('广西侗族传统村落的鼓楼和风雨桥在空间布局上有什么特点？')">
+              <span class="starter-tag">🪵 民族营造智慧</span>
+              <span class="starter-q">广西侗族传统村落的鼓楼和风雨桥在空间布局上有什么特点？</span>
+            </button>
+          </div>
+        </div>
+      `;
+      renderCitationPanel([]);
+    }
+
+    function renderCitationPanel(citations, highlightIndex = null) {
+      const list = document.getElementById('citation-list');
+      const countEl = document.getElementById('citation-count');
+      countEl.textContent = `${citations.length} 条出处`;
+
+      if (!citations || citations.length === 0) {
+        list.innerHTML = `
+          <div class="citation-empty">
+            <div class="book-icon">📜</div>
+            <p>每次回答后，这里会同步展开《广西传统村落》上·中·下三册的原书对应片段与页码。</p>
+            <p style="margin-top:8px;">点击回答中的 <strong>[1]</strong> <strong>[2]</strong> 即可高亮定位原文。</p>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = citations.map((c) => {
+        const isHi = highlightIndex === c.index ? ' highlight' : '';
+        const scoreBits = Object.entries(c.scores || {})
+          .map(([k, v]) => `<span>${escapeHtml(k)}=${Number(v).toFixed(3)}</span>`)
+          .join('');
+        return `
+          <article class="cite-card${isHi}" id="cite-card-${c.index}">
+            <div class="cite-card-top">
+              <span class="cite-badge">
+                <span class="cite-num">${c.index}</span>
+                <span>${escapeHtml(c.corridor || '广西传统村落')}</span>
+              </span>
+              <span class="cite-page">${escapeHtml(c.volume)} · 第 ${c.page} 页</span>
+            </div>
+            <div class="cite-village-title">${escapeHtml(c.village_name || c.header)}</div>
+            <div class="cite-excerpt">${escapeHtml(c.excerpt)}</div>
+            <div class="cite-dev-scores">${scoreBits}</div>
+          </article>
+        `;
+      }).join('');
+
+      if (highlightIndex !== null) {
+        const target = document.getElementById(`cite-card-${highlightIndex}`);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+    }
+
+    function focusCitation(turnId, idx) {
+      const citations = state.turnCitations[turnId] || [];
+      state.activeTurnId = turnId;
+      renderCitationPanel(citations, idx);
+    }
+
+    function renderDevTraceHtml(meta, doneData) {
+      const timings = (doneData && doneData.stage_timings_ms) || (meta && meta.stage_timings_ms) || {};
+      const timingStr = Object.entries(timings)
+        .map(([k, v]) => `${k}:${v}ms`)
+        .join(' · ');
+      const cacheMatch = (doneData && doneData.cache_match_type) || (meta && meta.cache_match_type) || 'miss';
+      const sim = (doneData && doneData.semantic_similarity) || (meta && meta.semantic_similarity) || 0;
+      const cacheLabel = cacheMatch === 'exact'
+        ? 'CACHE EXACT HIT'
+        : cacheMatch === 'semantic'
+          ? `SEMANTIC CACHE HIT (cos=${Number(sim).toFixed(3)})`
+          : 'CACHE MISS';
+
+      return `
+        <div class="dev-trace-row">
+          <span class="trace-tag route">route=${escapeHtml(meta.route || '-')}</span>
+          <span class="trace-tag ${cacheMatch !== 'miss' ? 'hit' : ''}">${cacheLabel}</span>
+          <span class="trace-tag">trace=${escapeHtml(meta.trace_id || '-')}</span>
+          ${doneData && doneData.latency_ms ? `<span class="trace-tag">total=${doneData.latency_ms}ms</span>` : ''}
+        </div>
+        ${timingStr ? `<div style="margin-top:5px;opacity:0.85;">stages: ${escapeHtml(timingStr)}</div>` : ''}
+      `;
+    }
+
+    function submitInput() {
+      const input = document.getElementById('chat-input');
+      const q = input.value.trim();
+      if (!q || state.streaming) return;
+      input.value = '';
+      input.style.height = 'auto';
+      sendPrompt(q);
+    }
+
+    async function sendPrompt(query) {
+      if (state.streaming) return;
+      switchView('chat');
+
+      const hero = document.getElementById('welcome-hero');
+      if (hero) hero.remove();
+
+      const scrollBox = document.getElementById('messages-scroll');
+      const turnId = 'turn-' + Date.now();
+
+      // Append user bubble
+      const userRow = document.createElement('div');
+      userRow.className = 'msg-row user';
+      userRow.innerHTML = `<div class="msg-body"><div class="user-bubble">${escapeHtml(query)}</div></div>`;
+      scrollBox.appendChild(userRow);
+
+      // Append assistant placeholder
+      const asstRow = document.createElement('div');
+      asstRow.className = 'msg-row assistant';
+      asstRow.innerHTML = `
+        <div class="msg-avatar">桂</div>
+        <div class="msg-body">
+          <div class="assistant-card">
+            <div class="rewrite-slot"></div>
+            <div class="md-content"><div class="typing-dots">正在翻阅三册《广西传统村落》<span></span><span></span><span></span></div></div>
+          </div>
+          <div class="assistant-footer"></div>
+          <div class="dev-trace-box"></div>
+        </div>
+      `;
+      scrollBox.appendChild(asstRow);
+      scrollBox.scrollTop = scrollBox.scrollHeight;
+
+      const rewriteSlot = asstRow.querySelector('.rewrite-slot');
+      const mdSlot = asstRow.querySelector('.md-content');
+      const footerSlot = asstRow.querySelector('.assistant-footer');
+      const devSlot = asstRow.querySelector('.dev-trace-box');
+
+      state.streaming = true;
+      document.getElementById('send-btn').disabled = true;
+
+      const useNeural = document.getElementById('opt-neural-rerank').checked;
+      const useCache = document.getElementById('opt-use-cache').checked;
+
+      let fullText = '';
+      let metaObj = {};
+      let doneObj = {};
+      let renderScheduled = false;
+
+      const isNearBottom = () => (scrollBox.scrollHeight - scrollBox.scrollTop - scrollBox.clientHeight) < 140;
+
+      const flushMarkdown = (forceScroll = false) => {
+        renderScheduled = false;
+        const shouldScroll = forceScroll || isNearBottom();
+        mdSlot.innerHTML = renderMarkdown(fullText, turnId);
+        if (shouldScroll) scrollBox.scrollTop = scrollBox.scrollHeight;
+      };
+
+      const scheduleRender = () => {
+        if (!renderScheduled) {
+          renderScheduled = true;
+          requestAnimationFrame(() => flushMarkdown(false));
+        }
+      };
+
+      try {
+        const res = await fetch('/api/v1/chat/stream', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            query,
+            history: state.history.slice(-8),
+            top_k: 5,
+            use_cache: useCache,
+            use_llm: true,
+            use_llm_rerank: useNeural,
+          }),
+        });
+
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder('utf-8');
+        let buffer = '';
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          const frames = buffer.split('\n\n');
+          buffer = frames.pop() || '';
+
+          for (const frame of frames) {
+            const eventMatch = frame.match(/^event:\s*(.+)$/m);
+            const dataMatch = frame.match(/^data:\s*(.+)$/m);
+            if (!eventMatch || !dataMatch) continue;
+            const evtName = eventMatch[1].trim();
+            const payload = JSON.parse(dataMatch[1]);
+
+            if (evtName === 'status') {
+              if (!fullText && payload.message) {
+                mdSlot.innerHTML = `<div class="typing-dots">${escapeHtml(payload.message)}<span></span><span></span><span></span></div>`;
+              }
+            } else if (evtName === 'meta') {
+              metaObj = payload;
+              state.turnCitations[turnId] = payload.citations || [];
+              state.activeTurnId = turnId;
+              renderCitationPanel(payload.citations || []);
+
+              if (payload.did_rewrite && payload.rewritten_query) {
+                rewriteSlot.innerHTML = `<div class="rewrite-pill">✨ 结合上文，已理解为：「${escapeHtml(payload.rewritten_query)}」</div>`;
+              }
+              if (!fullText && (payload.citations || []).length > 0) {
+                mdSlot.innerHTML = `<div class="typing-dots">已找到 ${payload.citations.length} 处原书出处，正在组织回答<span></span><span></span><span></span></div>`;
+              }
+              devSlot.innerHTML = renderDevTraceHtml(metaObj, null);
+            } else if (evtName === 'delta') {
+              fullText += payload.content || '';
+              scheduleRender();
+            } else if (evtName === 'done') {
+              doneObj = payload;
+              if (fullText) flushMarkdown(false);
+              devSlot.innerHTML = renderDevTraceHtml(metaObj, doneObj);
+            }
+          }
+        }
+        if (fullText) flushMarkdown(false);
+
+        // Render source summary & follow-up suggestion chips
+        const cites = state.turnCitations[turnId] || [];
+        const followUps = doneObj.follow_up_questions || metaObj.follow_up_questions || [];
+        let footerHtml = '';
+        if (cites.length > 0) {
+          const sourceChips = cites.slice(0, 4).map((c) =>
+            `<button type="button" class="source-chip" onclick="focusCitation('${turnId}', ${c.index})">📖 [${c.index}] ${escapeHtml(c.village_name)} · ${escapeHtml(c.volume)} p.${c.page}</button>`
+          ).join('');
+          footerHtml += `<div class="source-summary-bar"><span>参考出处：</span>${sourceChips}</div>`;
+        }
+        if (followUps.length > 0) {
+          const chips = followUps.map((q) =>
+            `<button type="button" class="followup-chip" onclick="sendPrompt(${JSON.stringify(q).replace(/"/g, '&quot;')})">↳ ${escapeHtml(q)}</button>`
+          ).join('');
+          footerHtml += `<div class="followup-row">${chips}</div>`;
+        }
+        footerSlot.innerHTML = footerHtml;
+
+        // Save to multi-turn history
+        state.history.push({ role: 'user', content: query });
+        if (fullText) {
+          state.history.push({ role: 'assistant', content: fullText.slice(0, 800) });
+        }
+
+        if (state.devMode) refreshDevStats();
+      } catch (err) {
+        mdSlot.innerHTML = `<p style="color:#B42318;">请求出现异常：${escapeHtml(err.message)}，请稍后重试。</p>`;
+      } finally {
+        state.streaming = false;
+        document.getElementById('send-btn').disabled = false;
+        scrollBox.scrollTop = scrollBox.scrollHeight;
+      }
+    }
+
+    /* ===== Atlas Logic ===== */
+    async function loadAtlasInit() {
+      try {
+        const res = await fetch('/api/v1/stats');
+        const stats = await res.json();
+        document.getElementById('atlas-subtitle').textContent =
+          `共收录 ${stats.villages_total} 座广西传统村落 · ${stats.chunks_total} 条结构化原著书摘，点击任一村落即可开启深度研学对话`;
+
+        const grid = document.getElementById('corridor-grid');
+        const cards = [
+          `<button class="corridor-card ${state.selectedCorridor === '' ? 'active' : ''}" onclick="selectCorridor(this, '')">
+            <div class="corridor-name">全部文化通道</div>
+            <div class="corridor-meta"><span>上·中·下册</span><span>${stats.villages_total} 村</span></div>
+          </button>`
+        ];
+        for (const c of stats.corridors || []) {
+          cards.push(`
+            <button class="corridor-card" onclick="selectCorridor(this, '${escapeHtml(c.corridor)}')">
+              <div class="corridor-name">${escapeHtml(c.corridor)}</div>
+              <div class="corridor-meta"><span>${escapeHtml(c.volume)}</span><span>${c.count} 村</span></div>
+            </button>
+          `);
+        }
+        grid.innerHTML = cards.join('');
+        await loadVillages();
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    function selectCorridor(btn, corridor) {
+      state.selectedCorridor = corridor;
+      document.querySelectorAll('.corridor-card').forEach((el) => el.classList.remove('active'));
+      btn.classList.add('active');
+      loadVillages();
+    }
+
+    function selectEthnic(btn, ethnic) {
+      state.selectedEthnic = ethnic;
+      document.querySelectorAll('.ethnic-chip').forEach((el) => el.classList.remove('active'));
+      btn.classList.add('active');
+      loadVillages();
+    }
+
+    function debouncedLoadVillages() {
+      clearTimeout(state.searchTimer);
+      state.searchTimer = setTimeout(loadVillages, 220);
+    }
+
+    async function loadVillages() {
+      const q = document.getElementById('atlas-search').value.trim();
+      const params = new URLSearchParams({ limit: '48' });
+      if (state.selectedCorridor) params.set('corridor', state.selectedCorridor);
+      if (state.selectedEthnic) params.set('ethnic', state.selectedEthnic);
+      if (q) params.set('q', q);
+
+      const grid = document.getElementById('village-grid');
+      grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--ink-muted);padding:32px;">正在翻阅村落名录…</div>';
+
+      try {
+        const res = await fetch('/api/v1/villages?' + params.toString());
+        const data = await res.json();
+        if (!data.items || data.items.length === 0) {
+          grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--ink-muted);padding:36px;">未找到符合筛选条件的村落，试试放宽条件或清空关键词。</div>';
+          return;
+        }
+        grid.innerHTML = data.items.map((v) => {
+          const archTags = (v.architecture_tags || '').split(/[,，、\s]+/).filter(Boolean).slice(0, 4);
+          const prompt = `请详细介绍${v.full_label}的历史沿革、建筑布局与代表性传统建筑特色`;
+          return `
+            <article class="village-card">
+              <div>
+                <div class="village-top">
+                  <div>
+                    <div class="village-name">${escapeHtml(v.name)}</div>
+                    <div class="village-sub">${escapeHtml(v.city || '')}${v.county ? ' · ' + escapeHtml(v.county) : ''} · ${escapeHtml(v.corridor)}</div>
+                  </div>
+                  <span class="cite-page">${escapeHtml(v.volume)} p.${v.start_page}</span>
+                </div>
+                <div class="village-tags" style="margin-top:10px;">
+                  ${v.ethnic_groups ? `<span class="v-tag">${escapeHtml(v.ethnic_groups)}</span>` : ''}
+                  ${v.dynasty ? `<span class="v-tag">${escapeHtml(v.dynasty)}代</span>` : ''}
+                  ${archTags.map((t) => `<span class="v-tag arch">${escapeHtml(t)}</span>`).join('')}
+                </div>
+                <p class="village-summary" style="margin-top:10px;">${escapeHtml(v.summary || v.full_label)}</p>
+              </div>
+              <button class="village-ask-btn" onclick="askAboutVillage(${JSON.stringify(prompt).replace(/"/g, '&quot;')})">向助手深度提问 →</button>
+            </article>
+          `;
+        }).join('');
+      } catch (err) {
+        grid.innerHTML = `<div style="grid-column:1/-1;color:#B42318;padding:20px;">加载失败：${escapeHtml(err.message)}</div>`;
+      }
+    }
+
+    function askAboutVillage(prompt) {
+      switchView('chat');
+      sendPrompt(prompt);
+    }
+  </script>
+</body>
+</html>

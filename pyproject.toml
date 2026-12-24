@@ -1,0 +1,9 @@
+[project]
+name = "guangxi-village-rag"
+version = "1.0.0"
+description = "Enterprise-grade Dual-Engine Hybrid RAG System for Guangxi Traditional Villages"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
